@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Interativo com JavaScript, Flexbox e Box Model</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="cabecalho" id="topo">
+        <h1>Demonstração Prática de Flexbox e JavaScript</h1>
+        <p>Desenvolvimento Front-end Avançado</p>
+        <nav class="menu-principal">
+            <ul>
+                <li><a href="#flexbox-demo">Flexbox Demo</a></li>
+                <li><a href="#controles">Controles JS</a></li>
+                <li><a href="#conceitos">Conceitos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="controles" class="secao-padding secao-controles">
+            <h2>Painel de Controle Interativo (JavaScript)</h2>
+            <p>Utilize os botões abaixo para interagir com a página. Cada um aciona uma funcionalidade diferente implementada em `script.js`.</p>
+            <div class="painel-botoes">
+                <button id="btnMudarTexto" class="btn">Mudar Texto do Cabeçalho</button>
+                <button id="btnToggleConceitos" class="btn">Mostrar/Ocultar Seção Conceitos</button>
+                <button id="btnAdicionarItem" class="btn">Adicionar Novo Item ao Flexbox</button>
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" />
+                        <div class="slider round"></div>
+                    </label>
+                    <span>Modo Escuro</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="flexbox-demo" class="secao-padding">
+            <h2>Container Flexbox Principal</h2>
+            <p>O container a seguir aplica as 20 propriedades de Flexbox e Box Model. Passe o mouse sobre os itens para ver um efeito de destaque.</p>
+            <div class="container-flex">
+                <div class="item item-01">Item 01: Conteúdo</div>
+                <div class="item item-02">Item 02: Basis Ajustado</div>
+                <div class="item item-03">Item 03: Padding (25px 5px)</div>
+                <div class="item item-04">Item 04: Order (1)</div>
+                <div class="item item-05">Item 05: Align-Self End</div>
+                <div class="item item-06">Item 06: Border</div>
+                <div class="item item-07">Item 07: Border Dashed</div>
+                <div class="item item-08">Item 08: Margin (30px)</div>
+                <div class="item item-09">Item 09: Flex-Grow (1)</div>
+                <div class="item item-10">Item 10: Flex-Grow (0)</div>
+                <div class="item item-11">Item 11: Margin Negativa</div>
+                <div class="item item-12">Item 12: Shrink (1)</div>
+                <div class="item item-13">Item 13: Box-Shadow</div>
+                <div class="item item-14">Item 14: Demo Content</div>
+                <div class="item item-15">Item 15: Altura (120px)</div>
+                <div class="item item-16">Item 16: Cores Distintas</div>
+                <div class="item item-17">Item 17: Alinhamento</div>
+                <div class="item item-18">Item 18: Order (-1)</div>
+                <div class="item item-19">Item 19: Transition (Hover)</div>
+                <div class="item item-20">Item 20: Simétrico</div>
+            </div>
+        </section>
+
+        <section id="conceitos" class="secao-padding">
+            <h2>Conceitos Fundamentais de Layout</h2>
+            <article class="artigo-lorem">
+                <h3>O Papel da Semântica no HTML</h3>
+                <p>O uso de tags semânticas como <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> e <code>&lt;article&gt;</code> não afeta diretamente a renderização visual (que é trabalho do CSS), mas é crucial para a acessibilidade (leitores de tela) e SEO (motores de busca). Uma estrutura semântica clara melhora a interpretação do conteúdo da página.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, asperiores. Aliquid, dolor quas. Accusantium vitae, totam, praesentium amet, similique quod cumque fugit quasi equidem ex voluptas assumenda. Repellat, cumque necessitatibus.</p>
+            </article>
+            <article id="box-model" class="artigo-lorem">
+                <h3>Dominando o Box Model (Conteúdo, Padding, Borda, Margem)</h3>
+                <p>Todo elemento HTML é uma caixa. O Box Model define o tamanho dessa caixa por quatro partes:
+                    <span class="badge">Content</span>: Onde o conteúdo (texto, imagem) reside.
+                    <span class="badge">Padding</span>: Espaço entre o conteúdo e a borda.
+                    <span class="badge">Border</span>: A linha que circunda o padding e o conteúdo.
+                    <span class="badge">Margin</span>: Espaço externo, fora da borda, que separa o elemento de outros.
+                </p>
+                <p>O CSS usa <code>box-sizing: border-box</code> para incluir o padding e a borda na largura e altura total definidas, simplificando imensamente o layout e os cálculos.</p>
+            </article>
+        </section>
+
+        <section id="contato" class="secao-padding">
+            <h2>Formulário de Contato com Validação JS</h2>
+            <p>Este formulário impede o envio se os campos não estiverem preenchidos. A contagem de caracteres na mensagem é atualizada em tempo real.</p>
+            <form id="formContato" class="formulario-contato" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
+                    <small class="mensagem-erro"></small>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required placeholder="seu.email@exemplo.com">
+                    <small class="mensagem-erro"></small>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Sua Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" rows="6" required placeholder="Deixe sua mensagem..."></textarea>
+                    <div class="contador-wrapper">
+                        <span id="contador">150</span> caracteres restantes
+                    </div>
+                    <small class="mensagem-erro"></small>
+                </div>
+                <button type="submit" class="btn btn-submit">Enviar Mensagem</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="status-bar">
+            <span>Coordenadas do último clique: </span>
+            <span id="coords-display">X: N/A, Y: N/A</span>
+        </div>
+        <p>&copy; 2025 Demonstração Flexbox e JS. Todos os direitos reservados.</p>
+        <div class="links-rodape">
+            <a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a>
+        </div>
+    </footer>
+    
+    <button id="btnVoltarTopo" class="btn-voltar-topo" title="Voltar ao topo">&uarr;</button>
+
+    <script src="script.js"></script>
+
+    <!-- 
+    ===========================================
+    DOCUMENTAÇÃO DETALHADA DO PROJETO HTML
+    ===========================================
+
+    Este projeto demonstra conceitos avançados de HTML5, CSS3 e JavaScript.
+    Abaixo, você encontrará uma documentação detalhada sobre as tecnologias
+    e práticas utilizadas no desenvolvimento desta página.
+
+    1. ESTRUTURA HTML5
+    ==================
+    O HTML5 trouxe elementos semânticos que melhoram significativamente
+    a estruturação do conteúdo. Alguns elementos importantes:
+
+    <header> - Define o cabeçalho da página ou seção
+    <nav> - Define uma seção de navegação
+    <main> - Define o conteúdo principal do documento
+    <section> - Define uma seção genérica
+    <article> - Define um conteúdo independente
+    <aside> - Define conteúdo relacionado ao conteúdo principal
+    <footer> - Define o rodapé da página ou seção
+
+    2. METADADOS E SEO
+    ==================
+    Os metadados são cruciais para SEO e compatibilidade:
+    
+    <meta charset="UTF-8"> - Define a codificação de caracteres
+    <meta name="viewport"> - Otimiza a visualização em dispositivos móveis
+    <meta name="description"> - Fornece descrição para motores de busca
+    <meta name="keywords"> - Palavras-chave relevantes
+    <meta name="author"> - Autor do documento
+
+    3. FORMULÁRIOS E VALIDAÇÃO
+    =========================
+    HTML5 introduziu novos tipos de input e atributos:
+
+    - type="email" - Validação nativa de e-mail
+    - type="tel" - Campo para números telefônicos
+    - type="date" - Seletor de data
+    - required - Campo obrigatório
+    - pattern - Validação por expressão regular
+    - placeholder - Texto de exemplo
+    -->
+
+    <!-- 
+    4. ACESSIBILIDADE
+    ================
+    Práticas importantes de acessibilidade:
+
+    - Use atributos ARIA (role, aria-label, aria-describedby)
+    - Forneça textos alternativos para imagens
+    - Mantenha uma hierarquia clara de cabeçalhos
+    - Garanta contraste adequado de cores
+    - Torne todos os recursos acessíveis por teclado
+    -->
+
+    <!--
+    5. PERFORMANCE
+    =============
+    Boas práticas para otimização:
+
+    - Minimize requisições HTTP
+    - Comprima arquivos CSS e JavaScript
+    - Otimize imagens
+    - Use cache do navegador
+    - Carregue JavaScript de forma assíncrona
+    -->
+
+    <!-- 
+    6. COMPATIBILIDADE CROSS-BROWSER
+    ==============================
+    Estratégias para garantir compatibilidade:
+
+    - Use prefixos de vendor quando necessário
+    - Teste em múltiplos navegadores
+    - Forneça fallbacks para recursos modernos
+    - Utilize normalize.css ou reset.css
+    -->
+
+    <section id="recursos-adicionais" class="secao-recursos oculta">
+        <h2>Recursos Adicionais do Projeto</h2>
+        
+        <article class="recurso-item">
+            <h3>Microdata e Schema.org</h3>
+            <p>Implementação de marcação estruturada para melhor compreensão por motores de busca:</p>
+            <pre><code>
+&lt;div itemscope itemtype="http://schema.org/Person"&gt;
+    &lt;span itemprop="name"&gt;Nome do Autor&lt;/span&gt;
+    &lt;span itemprop="jobTitle"&gt;Desenvolvedor Front-end&lt;/span&gt;
+&lt;/div&gt;
+            </code></pre>
+        </article>
+
+        <article class="recurso-item">
+            <h3>Web Components</h3>
+            <p>Exemplo de implementação de componentes web customizados:</p>
+            <pre><code>
+&lt;template id="meu-componente"&gt;
+    &lt;style&gt;
+        /* Estilos encapsulados */
+    &lt;/style&gt;
+    &lt;div class="componente-container"&gt;
+        &lt;slot&gt;&lt;/slot&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+            </code></pre>
+        </article>
+
+        <article class="recurso-item">
+            <h3>Progressive Enhancement</h3>
+            <p>Estratégia de desenvolvimento que começa com uma base sólida de HTML e adiciona camadas de funcionalidade:</p>
+            <ul class="lista-recursos">
+                <li>HTML semântico como base</li>
+                <li>CSS para estilização e layout</li>
+                <li>JavaScript para interatividade</li>
+                <li>APIs modernas como recursos extras</li>
+            </ul>
+        </article>
+    </section>
+
+    <section id="exemplos-praticos" class="secao-exemplos">
+        <h2>Exemplos Práticos de HTML5</h2>
+
+        <article class="exemplo-item">
+            <h3>Canvas API</h3>
+            <canvas id="demoCanvas" width="300" height="200">
+                Seu navegador não suporta o elemento canvas
+            </canvas>
+            <p>Demonstração de gráficos e animações usando Canvas API</p>
+        </article>
+
+        <article class="exemplo-item">
+            <h3>Web Storage API</h3>
+            <div class="storage-demo">
+                <input type="text" id="storageInput" placeholder="Digite algo para salvar">
+                <button onclick="salvarNoLocalStorage()">Salvar</button>
+                <div id="storedContent"></div>
+            </div>
+        </article>
+
+        <article class="exemplo-item">
+            <h3>Geolocalização</h3>
+            <div class="geo-demo">
+                <button onclick="obterLocalizacao()">Obter Localização</button>
+                <div id="locationInfo"></div>
+            </div>
+        </article>
+    </section>
+
+    <section id="boas-praticas" class="secao-praticas">
+        <h2>Boas Práticas de Desenvolvimento Web</h2>
+
+        <article class="pratica-item">
+            <h3>Organização de Código</h3>
+            <ul class="lista-praticas">
+                <li>Utilize indentação consistente</li>
+                <li>Mantenha arquivos separados por responsabilidade</li>
+                <li>Comente código complexo</li>
+                <li>Use nomes descritivos para classes e IDs</li>
+            </ul>
+        </article>
+
+        <article class="pratica-item">
+            <h3>Otimização de Recursos</h3>
+            <ul class="lista-praticas">
+                <li>Minimize requisições HTTP</li>
+                <li>Comprima arquivos estáticos</li>
+                <li>Utilize cache do navegador</li>
+                <li>Otimize imagens</li>
+            </ul>
+        </article>
+
+        <article class="pratica-item">
+            <h3>Segurança Web</h3>
+            <ul class="lista-praticas">
+                <li>Implemente HTTPS</li>
+                <li>Proteja contra XSS</li>
+                <li>Valide entradas do usuário</li>
+                <li>Use Content Security Policy</li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- Seção de Demonstração de APIs Modernas -->
+    <section id="apis-modernas" class="secao-apis">
+        <h2>APIs Modernas da Web</h2>
+
+        <article class="api-item">
+            <h3>Intersection Observer</h3>
+            <div class="observer-demo">
+                <div class="elemento-observado">
+                    Este elemento será observado para animações de entrada
+                </div>
+            </div>
+        </article>
+
+        <article class="api-item">
+            <h3>Web Workers</h3>
+            <div class="worker-demo">
+                <button onclick="iniciarWorker()">Iniciar Processamento em Background</button>
+                <div id="workerResult"></div>
+            </div>
+        </article>
+
+        <article class="api-item">
+            <h3>Web Speech API</h3>
+            <div class="speech-demo">
+                <button onclick="iniciarReconhecimentoVoz()">Iniciar Reconhecimento de Voz</button>
+                <div id="speechResult"></div>
+            </div>
+        </article>
+    </section>
+
+    <!--
+    7. CONSIDERAÇÕES FINAIS
+    =====================
+    Este projeto demonstra:
+
+    - HTML5 semântico e acessível
+    - Integração com APIs modernas
+    - Boas práticas de desenvolvimento
+    - Técnicas de otimização
+    - Compatibilidade cross-browser
+    - Progressive enhancement
+    -->
+
+</body>
+</html>

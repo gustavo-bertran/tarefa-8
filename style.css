@@ -1,0 +1,488 @@
+/**************************************************************************************************
+ * ESTILOS GLOBAIS E VARIÁVEIS DE TEMA (MODO CLARO/ESCURO)
+ **************************************************************************************************/
+:root {
+    --cor-fundo: #f8f8f8;
+    --cor-texto: #333;
+    --cor-primaria: #004d99;
+    --cor-secundaria: #0056b3;
+    --cor-destaque: #ffcc00;
+    --cor-fundo-item: #e6f7ff;
+    --cor-texto-item: #004d99;
+    --cor-sombra: rgba(0, 0, 0, 0.1);
+    --cor-borda: #ddd;
+    --cor-fundo-secao: #ffffff;
+    --cor-sucesso: #28a745;
+    --cor-erro: #dc3545;
+}
+
+body.dark-mode {
+    --cor-fundo: #1a1a1a;
+    --cor-texto: #f0f0f0;
+    --cor-primaria: #1e63b3;
+    --cor-secundaria: #2a7ee6;
+    --cor-destaque: #ffdd44;
+    --cor-fundo-item: #2c3e50;
+    --cor-texto-item: #ecf0f1;
+    --cor-sombra: rgba(255, 255, 255, 0.1);
+    --cor-borda: #444;
+    --cor-fundo-secao: #252525;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    line-height: 1.6;
+    color: var(--cor-texto);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ================================================================================================
+ * ESTILOS DE CABEÇALHO, RODAPÉ E NAVEGAÇÃO
+ * ================================================================================================ */
+.cabecalho, .rodape {
+    text-align: center;
+    padding: 20px 15px;
+    background-color: var(--cor-primaria);
+    color: white;
+    box-shadow: 0 2px 4px var(--cor-sombra);
+    position: relative;
+    z-index: 100;
+}
+
+.cabecalho h1 { margin-bottom: 5px; font-size: 2em; }
+.menu-principal ul {
+    list-style: none;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.menu-principal li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    transition: color 0.3s, background-color 0.3s;
+    border-radius: 5px;
+}
+.menu-principal li a:hover {
+    color: var(--cor-primaria);
+    background-color: var(--cor-destaque);
+}
+
+.rodape .links-rodape a { color: #a0c3ff; text-decoration: none; margin: 0 5px; }
+.rodape .links-rodape a:hover { text-decoration: underline; color: var(--cor-destaque); }
+.status-bar {
+    background-color: rgba(0,0,0,0.2);
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================================================================================================
+ * PROPRIEDADES FLEXBOX - CONTÊINER PAI (.container-flex)
+ * ================================================================================================ */
+.container-flex {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    align-items: center;
+    align-content: flex-start;
+    gap: 20px 15px;
+    min-height: 80vh;
+    background-color: var(--cor-fundo-secao);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+}
+
+/* ================================================================================================
+ * PROPRIEDADES GERAIS DO ITEM (.item) E BOX MODEL
+ * ================================================================================================ */
+.item {
+    width: 170px;
+    height: 90px;
+    padding: 18px 12px;
+    border: 4px solid var(--cor-secundaria);
+    margin: 15px 10px;
+    flex-basis: 220px;
+    flex-grow: 1;
+    flex-shrink: 1;
+    order: 0;
+    align-self: auto;
+    max-width: 320px;
+    min-width: 150px;
+    transition: all 0.4s ease-in-out;
+    box-shadow: 0 4px 8px var(--cor-sombra);
+    background-color: var(--cor-fundo-item);
+    color: var(--cor-texto-item);
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 700;
+    border-radius: 10px;
+    line-height: 1.2;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 16px var(--cor-sombra);
+    z-index: 10;
+}
+.item.highlight {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 20px var(--cor-destaque);
+}
+
+/* ESTILOS INDIVIDUAIS (Mantidos do seu exemplo para consistência) */
+.item-01 { border-color: #ff5733; }
+.item-02 { flex-basis: 150px; border-color: #33ff57; }
+.item-03 { padding: 25px 5px; border-color: #3357ff; }
+.item-04 { order: 1; border-color: #ff33a1; }
+.item-05 { align-self: flex-end; border-color: #a133ff; }
+.item-06 { border-color: #33fff6; }
+.item-07 { border-style: dashed; border-color: #ffaa33; }
+.item-08 { margin: 30px 10px; border-color: #3377ff; }
+.item-09 { border-color: #77ff33; }
+.item-10 { flex-grow: 0; border-color: #ff3377; }
+.item-11 { margin: -5px 10px 15px 10px; border-color: #ff9933; }
+.item-12 { border-color: #33ff99; }
+.item-13 { box-shadow: 0 6px 12px rgba(0,0,0,0.2); border-color: #9933ff; }
+.item-14 { border-color: #ff3333; }
+.item-15 { height: 120px; border-color: #33aa33; }
+.item-16 { border-color: #3333ff; }
+.item-17 { border-color: #ffcc00; }
+.item-18 { order: -1; border-color: #cc33ff; }
+.item-19 { border-color: #33ffcc; }
+.item-20 { padding: 20px; margin: 20px; border-color: #ccff33; }
+
+/* Item adicionado dinamicamente */
+.item-novo {
+    border-color: var(--cor-sucesso);
+    background-color: var(--cor-fundo);
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+/* ================================================================================================
+ * ESTILOS DOS NOVOS ELEMENTOS INTERATIVOS
+ * ================================================================================================ */
+.secao-padding { padding: 40px 20px; border-bottom: 1px solid var(--cor-borda); }
+.secao-controles { background-color: var(--cor-fundo-secao); text-align: center; }
+.painel-botoes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.btn {
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    background-color: var(--cor-secundaria);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.btn:hover { background-color: var(--cor-primaria); transform: translateY(-2px); }
+.btn-submit { background-color: var(--cor-sucesso); }
+.btn-submit:hover { background-color: #218838; }
+
+/* Botão Voltar ao Topo */
+.btn-voltar-topo {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    display: none; /* Inicia oculto */
+    opacity: 0;
+    transition: opacity 0.4s, transform 0.4s;
+    z-index: 1000;
+}
+.btn-voltar-topo.show {
+    display: block;
+    opacity: 1;
+}
+.btn-voltar-topo:hover { background-color: var(--cor-destaque); color: var(--cor-primaria); }
+
+/* Toggle Switch para Modo Escuro */
+.theme-switch-wrapper { display: flex; align-items: center; gap: 10px; }
+.theme-switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: var(--cor-secundaria); }
+input:checked + .slider:before { transform: translateX(26px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+/* ================================================================================================
+ * ESTILOS DO FORMULÁRIO DE CONTATO
+ * ================================================================================================ */
+.formulario-contato {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: var(--cor-fundo-secao);
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--cor-texto); }
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    font-size: 1em;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+.form-group input.error, .form-group textarea.error { border-color: var(--cor-erro); }
+.mensagem-erro {
+    color: var(--cor-erro);
+    font-size: 0.85em;
+    display: none; /* Oculto por padrão */
+    margin-top: 5px;
+}
+.contador-wrapper { text-align: right; font-size: 0.8em; color: #888; margin-top: 5px; }
+
+/* Estilos de Conteúdo Auxiliar */
+.artigo-lorem, .bloco-lorem { background-color: var(--cor-fundo); padding: 20px; margin: 20px 0; border-radius: 5px; border: 1px dashed #ccc; }
+.badge { display: inline-block; background-color: var(--cor-destaque); color: #333; font-size: 0.7em; padding: 2px 5px; border-radius: 3px; margin-left: 5px; }
+
+/* ================================================================================================
+ * RESPONSIVIDADE AVANÇADA COM MEDIA QUERIES
+ * ================================================================================================ */
+@media (max-width: 1024px) {
+    .container-flex { justify-content: space-evenly; align-content: center; gap: 15px; }
+    .item { flex-basis: 45%; max-width: 48%; }
+    .item-04, .item-18 { order: 0; }
+}
+@media (max-width: 600px) {
+    .cabecalho h1 { font-size: 1.5em; }
+    .painel-botoes { flex-direction: column; }
+    .container-flex { flex-direction: column; align-items: stretch; gap: 10px; min-height: auto; }
+    .item { max-width: 95%; min-width: 90%; margin: 10px auto; height: auto; min-height: 60px; }
+    .item-05 { align-self: center; }
+}
+
+/* ================================================================================================
+ * ESTILOS PARA AS NOVAS SEÇÕES DE DEMONSTRAÇÃO
+ * ================================================================================================ */
+
+/* Estilos para a seção de recursos adicionais */
+.secao-recursos {
+    background-color: var(--cor-fundo-secao);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px var(--cor-sombra);
+}
+
+.recurso-item {
+    margin: 25px 0;
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    border-radius: 8px;
+    border-left: 5px solid var(--cor-primaria);
+}
+
+.recurso-item pre {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.recurso-item code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    padding: 2px 5px;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 3px;
+}
+
+/* Lista de recursos com ícones */
+.lista-recursos {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.lista-recursos li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.lista-recursos li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--cor-primaria);
+}
+
+/* Estilos para demonstrações de APIs */
+.secao-apis {
+    padding: 40px 20px;
+    background-color: var(--cor-fundo-secao);
+}
+
+.api-item {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--cor-sombra);
+    transition: transform 0.3s ease;
+}
+
+.api-item:hover {
+    transform: translateY(-5px);
+}
+
+/* Estilos para Canvas Demo */
+#demoCanvas {
+    background-color: var(--cor-fundo);
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    margin: 15px auto;
+    display: block;
+}
+
+/* Estilos para Web Storage Demo */
+.storage-demo {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.storage-demo input {
+    padding: 8px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    flex: 1;
+    min-width: 200px;
+}
+
+#storedContent {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: var(--cor-fundo-item);
+    border-radius: 4px;
+}
+
+/* Estilos para Geolocation Demo */
+.geo-demo {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#locationInfo {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: var(--cor-fundo-item);
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+}
+
+/* Estilos para elementos observados com Intersection Observer */
+.elemento-observado {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    padding: 20px;
+    margin: 15px 0;
+    background-color: var(--cor-fundo-item);
+    border-radius: 8px;
+}
+
+.elemento-observado.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animações Avançadas */
+@keyframes pulsar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes deslizar {
+    0% { transform: translateX(-100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* Classes de utilidade para animações */
+.animar-pulsar {
+    animation: pulsar 2s infinite;
+}
+
+.animar-deslizar {
+    animation: deslizar 0.5s ease-out forwards;
+}
+
+/* Melhorias de Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}
+
+/* Suporte para Modo de Alto Contraste */
+@media (forced-colors: active) {
+    .item {
+        border: 2px solid CanvasText;
+    }
+    
+    .btn {
+        border: 2px solid ButtonText;
+    }
+}
